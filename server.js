@@ -1,8 +1,10 @@
+import 'dotenv/config';
 import http from 'node:http';
 import { readFile, mkdir, appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
+import { google } from 'googleapis';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(root, 'public');
@@ -12,6 +14,103 @@ const send = (res, status, value) => {
   res.writeHead(status, { 'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'no-store' });
   res.end(JSON.stringify(value));
 };
+
+// Google Sheets integration
+let sheets = null;
+const SPREADSHEET_ID = process.env.GOOGLE_SHEET_ID;
+
+async function initGoogleSheets() {
+  if (!SPREADSHEET_ID || !process.env.GOOGLE_SERVICE_ACCOUNT) return null;
+  
+  try {
+    const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT);
+    const auth = new google.auth.GoogleAuth({
+      credentials,
+      scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+    });
+    sheets = google.sheets({ version: 'v4', auth });
+    
+    // Initialize sheet with headers if empty
+    const response = await sheets.spreadsheets.values.get({
+      spreadsheetId: SPREADSHEET_ID,
+      range: 'Sheet1!A1:N1',
+    });
+    
+    if (!response.data.values || response.data.values.length === 0) {
+      await sheets.spreadsheets.values.update({
+        spreadsheetId: SPREADSHEET_ID,
+        range: 'Sheet1!A1:N1',
+        valueInputOption: 'RAW',
+        resource: {
+          values: [['ID', 'Submitted At', 'Name', 'Age', 'Sex', 'Weight (kg)', 'Event', 'Dojo', 'Coach', 'Phone', 'Email', 'Address', 'Guardian']],
+        },
+      });
+      
+      // Format header row
+      await sheets.spreadsheets.batchUpdate({
+        spreadsheetId: SPREADSHEET_ID,
+        resource: {
+          requests: [{
+            repeatCell: {
+              range: { sheetId: 0, startRowIndex: 0, endRowIndex: 1 },
+              cell: {
+                userEnteredFormat: {
+                  backgroundColor: { red: 0.2, green: 0.2, blue: 0.2 },
+                  textFormat: { foregroundColor: { red: 1, green: 1, blue: 1 }, bold: true },
+                  horizontalAlignment: 'CENTER',
+                },
+              },
+              fields: 'userEnteredFormat(backgroundColor,textFormat,horizontalAlignment)',
+            },
+          }],
+        },
+      });
+    }
+    
+    console.log('✓ Google Sheets connected');
+    return sheets;
+  } catch (error) {
+    console.error('Google Sheets initialization failed:', error.message);
+    return null;
+  }
+}
+
+async function saveToGoogleSheets(record) {
+  if (!sheets || !SPREADSHEET_ID) return;
+  
+  try {
+    const row = [
+      record.id,
+      record.submittedAt,
+      record.name,
+      record.age,
+      record.sex,
+      record.weight,
+      record.event,
+      record.dojo,
+      record.coach,
+      record.phone,
+      record.email || '',
+      record.address,
+      record.guardian || '',
+    ];
+    
+    await sheets.spreadsheets.values.append({
+      spreadsheetId: SPREADSHEET_ID,
+      range: 'Sheet1!A:N',
+      valueInputOption: 'RAW',
+      resource: { values: [row] },
+    });
+    
+    console.log('✓ Saved to Google Sheets:', record.id);
+  } catch (error) {
+    console.error('Failed to save to Google Sheets:', error.message);
+    // Don't fail the registration if Sheets fails
+  }
+}
+
+// Initialize on startup
+initGoogleSheets();
 
 function validate(input) {
   const fields = ['name','sex','address','dojo','coach','phone','email','event','guardian'];
@@ -40,8 +139,16 @@ const server = http.createServer(async (req, res) => {
       const record = validate(input);
       if (!record) return send(res, 400, { error:'Please check the required fields and try again.' });
       const id = 'GFT-' + randomUUID().slice(0, 8).toUpperCase();
+      const submittedAt = new Date().toISOString();
+      const fullRecord = { id, submittedAt, ...record };
+      
+      // Save to local file (backup)
       await mkdir(dataDir, { recursive:true, mode:0o700 });
-      await appendFile(path.join(dataDir, 'registrations.jsonl'), JSON.stringify({ id, submittedAt:new Date().toISOString(), ...record }) + '\n', { mode:0o600 });
+      await appendFile(path.join(dataDir, 'registrations.jsonl'), JSON.stringify(fullRecord) + '\n', { mode:0o600 });
+      
+      // Save to Google Sheets
+      await saveToGoogleSheets(fullRecord);
+      
       return send(res, 201, { id });
     } catch (error) {
       return send(res, error instanceof SyntaxError ? 400 : 500, { error:'Registration could not be saved. Please try again.' });
