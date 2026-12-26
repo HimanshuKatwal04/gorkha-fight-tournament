@@ -1,0 +1,127 @@
+<svg class="fight-motion" viewBox="0 0 640 440" role="img" aria-labelledby="motion-title" xmlns="http://www.w3.org/2000/svg">
+<title id="motion-title">Illustrated kickboxing exchange with alternating punches and a kick</title>
+<defs>
+  <pattern id="inkDots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#282725" opacity=".65"/></pattern>
+  <pattern id="floorHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v7" stroke="#252321" stroke-width="1" opacity=".22"/></pattern>
+</defs>
+<g class="ring-lines" fill="none" stroke="#242321" opacity=".36">
+  <path d="M16 350H625 M25 357H615 M40 368H605" stroke-width="1.2"/>
+  <path d="M36 406 Q320 395 610 407" stroke-width="2"/>
+</g>
+<path d="M56 409 Q320 395 592 409 L559 420 85 421Z" fill="url(#floorHatch)"/>
+<g class="impact impact-punch" fill="#e52a28" stroke="#e52a28" stroke-linejoin="miter">
+  <path d="m321 137 3-19 5 17 16-11-10 17 21 5-21 5 11 15-19-9-6 19-3-20-17 8 10-15-17-8 20 2Z" stroke-width="1"/>
+</g>
+<g class="impact impact-kick" fill="#e52a28">
+  <path d="m352 220 5-15 5 14 15-8-9 14 15 6-17 3 7 15-15-10-8 13 1-18-15 3 10-10-10-10Z"/>
+</g>
+<g class="speed-lines" fill="none" stroke="#c92324" stroke-width="3" stroke-linecap="square">
+  <path d="m264 133 33 2m-27 8 36 2m-38 7 24 2"/>
+</g>
+<g class="fighter fighter-a" style="--shorts:#262628;--trim:#e7e1d4;--glove:#363638">
+<g class="fighter-body" stroke="#171719" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Rear leg and planted foot -->
+  <path fill="#85817a" d="M151 252 Q135 270 132 296 L126 323 Q126 337 119 350 L101 384 120 393 148 352 Q160 337 161 323 L179 277 184 260Z"/>
+  <path fill="#44433f" stroke="none" d="M151 269 Q141 293 142 319 L132 347 110 386 120 390 149 349 Q160 334 160 319 L176 275Z"/>
+  <path fill="#c9c5bb" d="M104 377 121 384 117 398 95 403 76 400 75 395 91 389Z"/>
+  <path fill="#171719" d="M76 396 Q91 400 105 395 L118 391 116 400 96 406 76 402Z"/>
+  <path fill="none" stroke="#d7d2c7" stroke-width="1.6" d="m97 390 10 4m-5-8 10 5"/>
+  <!-- Front leg changes from guard to a round kick -->
+  <path class="front-leg" fill="#b6b1a6" d="M174 253 Q191 251 201 269 L222 297 Q226 304 224 315 L235 368 220 376 205 329 Q201 319 198 312 L172 288 160 268Z"/>
+  <path class="front-shade" fill="#77736b" stroke="none" d="M195 272 216 303 216 317 229 366 220 370 205 326 198 312 177 289Z"/>
+  <g class="front-foot">
+    <path fill="#d6d0c3" d="M218 369 235 366 242 377 260 383 Q268 386 269 393 L249 397 220 390Z"/>
+    <path fill="#171719" d="m220 387 26 5 23-4 2 6-22 6-29-7Z"/>
+    <path fill="none" stroke="#77736b" stroke-width="1.6" d="m233 376 8 4m-13 0 10 4"/>
+  </g>
+  <!-- Neck, torso and shoulder -->
+  <path fill="#a6a195" d="M185 119 182 138 166 147 Q151 155 150 175 L153 208 148 233 163 248 191 245 203 216 Q210 195 215 176 L210 153 201 142 205 125Z"/>
+  <path fill="#d3cdbf" stroke="none" d="M184 139 Q164 146 158 159 L157 182 166 193 183 185 198 163 202 149 196 141Z"/>
+  <path fill="#6b675f" stroke="none" d="M204 156 Q217 174 206 196 L193 232 165 242 152 231 165 221 180 197 187 175Z"/>
+  <path fill="url(#inkDots)" stroke="none" d="M204 156 Q217 174 206 196 L193 232 165 242 152 231 165 221 180 197 187 175Z"/>
+  <path fill="none" stroke="#4f4b45" stroke-width="1.7" d="M158 173 Q171 184 187 175 M164 192 Q177 197 187 190 M162 206 178 210 M160 219 174 224 M188 143 198 150"/>
+  <!-- Shorts and waistband -->
+  <path fill="var(--shorts)" d="M149 231 Q169 241 195 230 L202 247 211 271 188 280 176 265 165 279 138 268 142 247Z"/>
+  <path fill="#171719" d="M149 230 Q169 239 194 229 L198 239 Q173 250 146 240Z"/>
+  <path fill="var(--trim)" stroke="none" d="m147 244 9 3-7 23-8-3z M194 244l7-2 9 25-8 4z"/>
+  <path fill="none" stroke="#d5cfc3" stroke-width="1.5" d="m166 250 10 15m-20-17-7 19m42-19 10 18"/>
+  <!-- Far arm in guard -->
+  <path fill="#8c877e" d="M165 147 Q152 146 145 161 L132 184 Q127 196 137 202 Q146 207 155 195 L175 167 164 157 148 182 157 167Z"/>
+  <path fill="#c8c2b6" d="m148 183 17-24 12 7-17 27 Q152 202 145 199 Q138 195 148 183Z"/>
+  <path fill="var(--trim)" d="m162 161 8-12 14 10-8 12z"/>
+  <path fill="var(--glove)" d="M169 149 Q165 140 173 133 L183 130 Q193 132 196 140 L193 153 181 163 171 158Z"/>
+  <path fill="none" stroke="#e3ddd1" stroke-width="1.7" d="m175 140 10-5 7 5m-17 12 9 4"/>
+  <!-- Near arm and glove -->
+  <path class="punch-arm" fill="#c5bfb2" d="M200 146 Q211 141 220 151 L237 172 Q241 177 246 170 L257 154 270 163 252 190 Q244 201 231 195 L208 177 Q198 172 196 160Z"/>
+  <path class="punch-highlight" fill="#e1dbcf" stroke="none" d="M203 149 Q214 148 220 158 L233 175 229 180 212 168 200 160Z"/>
+  <g class="punch-glove">
+    <path fill="var(--trim)" d="m252 155 8-11 15 10-8 12z"/>
+    <path fill="var(--glove)" d="M258 144 Q256 135 264 130 L276 128 Q286 130 290 138 L289 149 280 158 269 157 260 152Z"/>
+    <path fill="none" stroke="#e5ded1" stroke-width="1.7" d="m264 139 8-6 10 1m-15 13 10 5"/>
+  </g>
+  <!-- Head and protective gear -->
+  <g class="fighter-head">
+  <path fill="#c7c0b3" d="M189 89 Q199 77 217 81 Q231 85 232 100 L238 109 231 113 229 124 215 133 202 130 190 119 183 105Z"/>
+  <path fill="#6d685f" stroke="none" d="m219 94 11 4 2 8 5 4-7 3-2 12-12 7-11-5 10-8z"/>
+  <path fill="none" stroke="#242321" stroke-width="2" d="m221 101 8 2m-3 14 5-2m-18 8 8 1"/>
+  <path fill="var(--glove)" d="M183 109 Q176 97 182 85 Q189 72 206 70 L224 74 232 84 229 93 219 94 209 102 209 118 202 126 192 121Z"/>
+  <path fill="var(--trim)" d="M184 89 Q192 76 207 76 L222 79 228 84 213 83 199 88 187 98Z"/>
+  <path fill="#292827" d="M190 96 Q196 89 204 95 L208 104 204 116 197 120 190 114 187 104Z"/>
+  <ellipse cx="198" cy="105" rx="5" ry="8" fill="#8d887e"/>
+  <path fill="none" stroke="#eee8dc" stroke-width="1.5" d="m188 86 10-7m13-2 10 3"/>
+  </g>
+</g>
+</g><g transform="translate(590 0) scale(-1 1)"><g class="fighter fighter-b" style="--shorts:#e1dbce;--trim:#c92324;--glove:#b71f23">
+<g class="fighter-body" stroke="#171719" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Rear leg and planted foot -->
+  <path fill="#85817a" d="M151 252 Q135 270 132 296 L126 323 Q126 337 119 350 L101 384 120 393 148 352 Q160 337 161 323 L179 277 184 260Z"/>
+  <path fill="#44433f" stroke="none" d="M151 269 Q141 293 142 319 L132 347 110 386 120 390 149 349 Q160 334 160 319 L176 275Z"/>
+  <path fill="#c9c5bb" d="M104 377 121 384 117 398 95 403 76 400 75 395 91 389Z"/>
+  <path fill="#171719" d="M76 396 Q91 400 105 395 L118 391 116 400 96 406 76 402Z"/>
+  <path fill="none" stroke="#d7d2c7" stroke-width="1.6" d="m97 390 10 4m-5-8 10 5"/>
+  <!-- Front leg changes from guard to a round kick -->
+  <path class="front-leg" fill="#b6b1a6" d="M174 253 Q191 251 201 269 L222 297 Q226 304 224 315 L235 368 220 376 205 329 Q201 319 198 312 L172 288 160 268Z"/>
+  <path class="front-shade" fill="#77736b" stroke="none" d="M195 272 216 303 216 317 229 366 220 370 205 326 198 312 177 289Z"/>
+  <g class="front-foot">
+    <path fill="#d6d0c3" d="M218 369 235 366 242 377 260 383 Q268 386 269 393 L249 397 220 390Z"/>
+    <path fill="#171719" d="m220 387 26 5 23-4 2 6-22 6-29-7Z"/>
+    <path fill="none" stroke="#77736b" stroke-width="1.6" d="m233 376 8 4m-13 0 10 4"/>
+  </g>
+  <!-- Neck, torso and shoulder -->
+  <path fill="#a6a195" d="M185 119 182 138 166 147 Q151 155 150 175 L153 208 148 233 163 248 191 245 203 216 Q210 195 215 176 L210 153 201 142 205 125Z"/>
+  <path fill="#d3cdbf" stroke="none" d="M184 139 Q164 146 158 159 L157 182 166 193 183 185 198 163 202 149 196 141Z"/>
+  <path fill="#6b675f" stroke="none" d="M204 156 Q217 174 206 196 L193 232 165 242 152 231 165 221 180 197 187 175Z"/>
+  <path fill="url(#inkDots)" stroke="none" d="M204 156 Q217 174 206 196 L193 232 165 242 152 231 165 221 180 197 187 175Z"/>
+  <path fill="none" stroke="#4f4b45" stroke-width="1.7" d="M158 173 Q171 184 187 175 M164 192 Q177 197 187 190 M162 206 178 210 M160 219 174 224 M188 143 198 150"/>
+  <!-- Shorts and waistband -->
+  <path fill="var(--shorts)" d="M149 231 Q169 241 195 230 L202 247 211 271 188 280 176 265 165 279 138 268 142 247Z"/>
+  <path fill="#171719" d="M149 230 Q169 239 194 229 L198 239 Q173 250 146 240Z"/>
+  <path fill="var(--trim)" stroke="none" d="m147 244 9 3-7 23-8-3z M194 244l7-2 9 25-8 4z"/>
+  <path fill="none" stroke="#d5cfc3" stroke-width="1.5" d="m166 250 10 15m-20-17-7 19m42-19 10 18"/>
+  <!-- Far arm in guard -->
+  <path fill="#8c877e" d="M165 147 Q152 146 145 161 L132 184 Q127 196 137 202 Q146 207 155 195 L175 167 164 157 148 182 157 167Z"/>
+  <path fill="#c8c2b6" d="m148 183 17-24 12 7-17 27 Q152 202 145 199 Q138 195 148 183Z"/>
+  <path fill="var(--trim)" d="m162 161 8-12 14 10-8 12z"/>
+  <path fill="var(--glove)" d="M169 149 Q165 140 173 133 L183 130 Q193 132 196 140 L193 153 181 163 171 158Z"/>
+  <path fill="none" stroke="#e3ddd1" stroke-width="1.7" d="m175 140 10-5 7 5m-17 12 9 4"/>
+  <!-- Near arm and glove -->
+  <path class="punch-arm" fill="#c5bfb2" d="M200 146 Q211 141 220 151 L237 172 Q241 177 246 170 L257 154 270 163 252 190 Q244 201 231 195 L208 177 Q198 172 196 160Z"/>
+  <path class="punch-highlight" fill="#e1dbcf" stroke="none" d="M203 149 Q214 148 220 158 L233 175 229 180 212 168 200 160Z"/>
+  <g class="punch-glove">
+    <path fill="var(--trim)" d="m252 155 8-11 15 10-8 12z"/>
+    <path fill="var(--glove)" d="M258 144 Q256 135 264 130 L276 128 Q286 130 290 138 L289 149 280 158 269 157 260 152Z"/>
+    <path fill="none" stroke="#e5ded1" stroke-width="1.7" d="m264 139 8-6 10 1m-15 13 10 5"/>
+  </g>
+  <!-- Head and protective gear -->
+  <g class="fighter-head">
+  <path fill="#c7c0b3" d="M189 89 Q199 77 217 81 Q231 85 232 100 L238 109 231 113 229 124 215 133 202 130 190 119 183 105Z"/>
+  <path fill="#6d685f" stroke="none" d="m219 94 11 4 2 8 5 4-7 3-2 12-12 7-11-5 10-8z"/>
+  <path fill="none" stroke="#242321" stroke-width="2" d="m221 101 8 2m-3 14 5-2m-18 8 8 1"/>
+  <path fill="var(--glove)" d="M183 109 Q176 97 182 85 Q189 72 206 70 L224 74 232 84 229 93 219 94 209 102 209 118 202 126 192 121Z"/>
+  <path fill="var(--trim)" d="M184 89 Q192 76 207 76 L222 79 228 84 213 83 199 88 187 98Z"/>
+  <path fill="#292827" d="M190 96 Q196 89 204 95 L208 104 204 116 197 120 190 114 187 104Z"/>
+  <ellipse cx="198" cy="105" rx="5" ry="8" fill="#8d887e"/>
+  <path fill="none" stroke="#eee8dc" stroke-width="1.5" d="m188 86 10-7m13-2 10 3"/>
+  </g>
+</g>
+</g></g></svg>
