@@ -56,7 +56,7 @@ function route() {
     if (page === 'home') {
       window.scrollTo({ top: 0, behavior: 'instant' });
     } else {
-      const target = document.getElementById(['event','divisions'].includes(page) ? page : 'home');
+      const target = document.getElementById(['event','divisions','rules','categories'].includes(page) ? page : 'home');
       requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth' }));
     }
   }

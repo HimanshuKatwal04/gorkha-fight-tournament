@@ -33,16 +33,16 @@ async function initGoogleSheets() {
     // Initialize sheet with headers if empty
     const response = await sheets.spreadsheets.values.get({
       spreadsheetId: SPREADSHEET_ID,
-      range: 'Sheet1!A1:N1',
+      range: 'Sheet1!A1:O1',
     });
     
     if (!response.data.values || response.data.values.length === 0) {
       await sheets.spreadsheets.values.update({
         spreadsheetId: SPREADSHEET_ID,
-        range: 'Sheet1!A1:N1',
+        range: 'Sheet1!A1:O1',
         valueInputOption: 'RAW',
         resource: {
-          values: [['ID', 'Submitted At', 'Name', 'Age', 'Sex', 'Weight (kg)', 'Event', 'Dojo', 'Coach', 'Phone', 'Email', 'Address', 'Guardian']],
+          values: [['ID', 'Submitted At', 'Name', 'Age', 'Sex', 'Weight (kg)', 'Weight Category', 'Event', 'Dojo', 'Coach', 'Phone', 'Email', 'Address', 'Guardian']],
         },
       });
       
@@ -86,6 +86,7 @@ async function saveToGoogleSheets(record) {
       record.age,
       record.sex,
       record.weight,
+      record.weightCategory,
       record.event,
       record.dojo,
       record.coach,
@@ -97,7 +98,7 @@ async function saveToGoogleSheets(record) {
     
     await sheets.spreadsheets.values.append({
       spreadsheetId: SPREADSHEET_ID,
-      range: 'Sheet1!A:N',
+      range: 'Sheet1!A:O',
       valueInputOption: 'RAW',
       resource: { values: [row] },
     });
@@ -113,10 +114,10 @@ async function saveToGoogleSheets(record) {
 initGoogleSheets();
 
 function validate(input) {
-  const fields = ['name','sex','address','dojo','coach','phone','email','event','guardian'];
+  const fields = ['name','sex','address','dojo','coach','phone','email','event','guardian','weightCategory'];
   const record = Object.fromEntries(fields.map(k => [k, typeof input[k] === 'string' ? input[k].trim().slice(0, k === 'address' ? 500 : 150) : '']));
   const age = Number(input.age), weight = Number(input.weight);
-  if (!record.name || !record.address || !record.dojo || !record.coach || !record.phone ||
+  if (!record.name || !record.address || !record.dojo || !record.coach || !record.phone || !record.weightCategory ||
       !Number.isInteger(age) || age < 7 || age > 120 ||
       !Number.isFinite(weight) || weight < 15 || weight > 300 ||
       !['Male','Female'].includes(record.sex) || !['Kick light','Low kick'].includes(record.event) ||
