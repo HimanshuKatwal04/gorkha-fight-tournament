@@ -1,5 +1,6 @@
 const landing = document.querySelector('#landing');
 const registration = document.querySelector('#registration');
+const dialog = document.querySelector('#poster-dialog');
 
 const menuToggle = document.querySelector('.mobile-menu-toggle');
 const mainNav = document.querySelector('#main-nav');
