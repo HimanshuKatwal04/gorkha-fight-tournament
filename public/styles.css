@@ -434,3 +434,10 @@ dialog img{display:block;max-width:100%;max-height:78vh;margin:auto}
   .category-notes{padding:16px}
   .category-notes li{font-size:13px}
 }
+
+/* Google Form embed */
+.google-form-container{margin:28px 0;background:white;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.google-form-container iframe{display:block;width:100%;border:0}
+@media(max-width:640px){
+  .google-form-container{margin:16px 0}
+}

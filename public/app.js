@@ -1,18 +1,5 @@
 const landing = document.querySelector('#landing');
 const registration = document.querySelector('#registration');
-const form = document.querySelector('#registration-form');
-const guardian = document.querySelector('#guardian-field');
-const success = document.querySelector('#success');
-const error = document.querySelector('#form-error');
-const dialog = document.querySelector('#poster-dialog');
-
-function updateGuardian() {
-  const minor = Number(form.elements.age.value) >= 7 && Number(form.elements.age.value) < 18;
-  guardian.hidden = !minor;
-  form.elements.guardian.required = minor;
-  if (!minor) form.elements.guardian.value = '';
-}
-form.elements.age.addEventListener('input', updateGuardian);
 
 const menuToggle = document.querySelector('.mobile-menu-toggle');
 const mainNav = document.querySelector('#main-nav');
@@ -45,12 +32,6 @@ function route() {
   registration.hidden = !registering;
   document.title = registering ? 'Fighter registration · Gorkha Fight Tournament' : 'Gorkha Fight Tournament · Season 1';
   if (registering) {
-    if (!success.hidden) {
-      success.hidden = true;
-      form.hidden = false;
-    }
-    const event = new URLSearchParams(query).get('event');
-    if (['Kick light', 'Low kick'].includes(event)) form.elements.event.value = event;
     window.scrollTo({ top: 0, behavior: 'instant' });
   } else {
     if (page === 'home') {
@@ -75,35 +56,6 @@ route();
 document.querySelector('#open-poster').addEventListener('click', () => dialog.showModal());
 document.querySelector('#close-poster').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!form.reportValidity()) return;
-  const button = form.querySelector('button[type=submit]');
-  if (button.disabled) return;
-  error.hidden = true;
-  button.disabled = true;
-  button.textContent = 'Saving registration…';
-  const data = Object.fromEntries(new FormData(form));
-  data.consent = form.elements.consent.checked;
-  try {
-    const response = await fetch('/api/registrations', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Registration could not be saved.');
-    document.querySelector('#reference').textContent = result.id;
-    form.hidden = true;
-    success.hidden = false;
-    form.reset();
-    updateGuardian();
-    success.scrollIntoView({ behavior:'smooth', block:'center' });
-  } catch (err) {
-    error.textContent = err.message || 'Unable to connect. Please try again.';
-    error.hidden = false;
-  } finally {
-    button.disabled = false;
-    button.innerHTML = 'Submit registration <span aria-hidden="true">↗</span>';
-  }
-});
 
 // Scrub the illustrated exchange exclusively with page scrolling.
 const motionStage = document.querySelector('.hero-art');
