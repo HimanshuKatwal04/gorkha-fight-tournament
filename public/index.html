@@ -359,33 +359,9 @@
       <div class="section-kicker"><span></span> FIGHTER ENTRY / SEASON 01</div>
       <h1>Fighter registration</h1>
       <p class="form-intro">29 – 31 January 2027 · Nirpani Basti – Jabra More</p>
-      <form id="registration-form">
-        <fieldset><legend><span>01</span> Personal details</legend>
-          <div class="form-grid">
-            <label>Full name <input name="name" autocomplete="name" required maxlength="150" placeholder="Enter your full name"></label>
-            <label>Age <input name="age" type="number" min="7" max="120" step="1" required placeholder="Years"></label>
-            <label>Sex <select name="sex" required><option value="">Select sex</option><option>Male</option><option>Female</option></select></label>
-            <label>Phone number <input name="phone" type="tel" autocomplete="tel" required maxlength="26" placeholder="+91"></label>
-            <label class="wide"><span class="field-label">Email <span class="optional">(optional)</span></span><input name="email" type="email" autocomplete="email" maxlength="150" placeholder="you@example.com"></label>
-            <label class="wide">Address <textarea name="address" autocomplete="street-address" required maxlength="500" rows="3" placeholder="Street, city, state and PIN code"></textarea></label>
-            <label class="wide" id="guardian-field" hidden>Parent or guardian name <input name="guardian" maxlength="150" placeholder="Required for fighters under 18"></label>
-          </div>
-        </fieldset>
-        <fieldset><legend><span>02</span> Competition details</legend>
-          <div class="form-grid">
-            <label>Dojo name <input name="dojo" required maxlength="150" placeholder="Name of your dojo"></label>
-            <label>Coach name <input name="coach" required maxlength="150" placeholder="Your coach’s name"></label>
-            <label>Weight (kg) <input name="weight" type="number" min="15" max="300" step="0.1" required placeholder="e.g. 65.5"></label>
-            <label>Weight category <select name="weightCategory" required><option value="">Select your category</option><option disabled>─── Seniors/Juniors (19–40, 16–18) ───</option><optgroup label="Men"><option>-32 kg</option><option>-37 kg</option><option>-42 kg</option><option>-47 kg</option><option>-50 kg</option><option>-57 kg</option><option>-63 kg</option><option>-69 kg</option><option>-74 kg</option><option>-79 kg</option><option>-84 kg</option><option>-89 kg</option><option>Open (Men)</option></optgroup><optgroup label="Women"><option>-32 kg</option><option>-37 kg</option><option>-42 kg</option><option>-47 kg</option><option>-50 kg</option><option>-55 kg</option><option>-60 kg</option><option>-65 kg</option><option>-70 kg</option><option>+70 kg</option><option>Open (Women)</option></optgroup><option disabled>─── Older Cadets (7–15) ───</option><optgroup label="Boys"><option>-32 kg</option><option>-37 kg</option><option>-42 kg</option><option>-47 kg</option><option>-52 kg</option><option>-57 kg</option><option>-63 kg</option><option>-69 kg</option><option>+69 kg</option><option>Open (Boys)</option></optgroup><optgroup label="Girls"><option>-32 kg</option><option>-37 kg</option><option>-42 kg</option><option>-46 kg</option><option>-50 kg</option><option>-55 kg</option><option>-60 kg</option><option>-65 kg</option><option>+65 kg</option><option>Open (Girls)</option></optgroup><option disabled>─── Masters/Veterans (41–55) ───</option><option>Open (Masters Men)</option><option>Open (Masters Women)</option></select></label>
-            <label>Event <select name="event" required><option value="">Select a category</option><option>Kick light</option><option>Low kick</option></select></label>
-          </div>
-        </fieldset>
-        <label class="consent"><input name="consent" type="checkbox" required><span>I confirm these details are accurate and consent to their use for tournament registration.</span></label>
-        <p class="privacy-note">Your details are saved by the tournament website for registration purposes.</p>
-        <p id="form-error" class="form-error" role="alert" hidden></p>
-        <button class="primary-button" type="submit">Submit registration <span aria-hidden="true">↗</span></button>
-      </form>
-      <div id="success" class="success" role="status" hidden><div class="section-kicker"><span></span> ENTRY RECEIVED</div><h2>Registration saved</h2><p>Your reference is <strong id="reference"></strong>. Keep it for your records.</p><a class="primary-button" href="#home">Back to tournament ↗</a></div>
+      <div class="google-form-container">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdq7wsp6QgWC_Ee7Wb_v0vRc0HxURMQa2NQzv-2mbGHFAws/viewform?embedded=true" width="100%" height="2200" frameborder="0" marginheight="0" marginwidth="0">Loading form…</iframe>
+      </div>
     </section>
   </main>
   <footer><div class="footer-inner"><span>GORKHA FIGHT TOURNAMENT · SEASON 01</span><a href="tel:+917063723429">Event enquiries +91 70637 23429</a></div></footer>
